@@ -1,50 +1,20 @@
-
 public class Contacto {
 
-    private String nombre;
-
-    private String apellido1;
-
-    private String apellido2;
-
-    private String numero;
-
+    private String name;
+    private String surname1;
+    private String surname2;
+    private String phone;
     private String email;
-
-    public Contacto(String apellido1, String apellido2, String email, String nombre, String numero) {
-        this.apellido1 = apellido1;
-        this.apellido2 = apellido2;
+    
+    public Contacto(String name, String surname1, String surname2, String phone, String email) {
+        this.name = name;
+        this.surname1 = surname1;
+        this.surname2 = surname2;
+        this.phone = phone;
         this.email = email;
-        this.nombre = nombre;
-        this.numero = numero;
     }
 
-    @Override 
-    public String toString(){
-        String tarjeta = this.nombre + this.apellido1 + this.apellido2 + this.email + this.numero;
-        return tarjeta;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public String getApellido1() {
-        return apellido1;
-    }
-
-    public String getApellido2() {
-        return apellido2;
-    }
-
-    public String getNumero() {
-        return numero;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
+    public String get
 
     
 

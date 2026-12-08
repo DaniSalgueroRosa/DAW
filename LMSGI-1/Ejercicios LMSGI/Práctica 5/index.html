@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+    DOCTYPE: le dice al navegador que este documento está escrito en HTML5.
+    Siempre va en la primera línea del fichero.
+-->
+
+<!-- <html> es la etiqueta raíz: todo lo demás va dentro. lang="es" indica que el idioma es español
+     (ayuda a los buscadores, a los lectores de pantalla y al corrector del navegador). -->
+<html lang="es">
+
+<!-- ===================================================================
+     HEAD: información SOBRE la página (no se ve en pantalla)
+     =================================================================== -->
+<head>
+    <!-- charset="UTF-8": codificación de caracteres. Permite usar tildes, ñ, €, ©, etc. sin que salgan símbolos raros -->
+    <meta charset="UTF-8">
+
+    <!-- viewport: imprescindible para el modo móvil. Hace que el ancho de la página sea el ancho real
+         de la pantalla del dispositivo y que no se vea "en miniatura" -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- author: metadato con el nombre del autor de la página (lo pide la práctica).
+         Cámbialo por tu nombre y apellidos completos -->
+    <meta name="author" content="Dani">
+
+    <!-- description: breve resumen de la página. Lo usan los buscadores como Google -->
+    <meta name="description" content="Explora el Mundo, agencia de viajes: destinos, ofertas y contacto.">
+
+    <!-- title: el texto que aparece en la pestaña del navegador -->
+    <title>Explora el Mundo | Agencia de viajes</title>
+
+    <!-- link: enlaza la hoja de estilos externa. rel="stylesheet" indica que es un CSS
+         y href es la ruta del fichero (está en la misma carpeta que este index.html) -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<!-- ===================================================================
+     BODY: todo lo que se VE en la página.
+     En el CSS le ponemos display: grid para colocar en 3 filas:
+     header (arriba), main (en medio) y footer (abajo).
+     =================================================================== -->
+<body>
+
+    <!-- =============================================================
+         HEADER: cabecera de la página (logo, título, frase y menú)
+         ============================================================= -->
+    <header>
+
+        <!-- div.cabecera: agrupa el logo y los textos. Con CSS Grid lo dividimos en 2 columnas:
+             imagen a la izquierda y texto a la derecha -->
+        <div class="cabecera">
+
+            <!-- img: inserta una imagen.
+                 src = ruta de la imagen (carpeta imagenes / nombre del fichero)
+                 alt = texto alternativo: se muestra si la imagen no carga y lo leen los lectores
+                 de pantalla para personas ciegas. La práctica lo pide en TODAS las imágenes -->
+            <img src="imagenes/logo_agencia.png" alt="Logotipo de la agencia Explora el Mundo">
+
+            <!-- div.texto-cabecera: agrupa el nombre y el eslogan para que vayan juntos en la columna derecha -->
+            <div class="texto-cabecera">
+                <!-- h1: el título más importante de la página. Solo debería haber uno -->
+                <h1>Explora el Mundo</h1>
+                <!-- p: párrafo con el eslogan -->
+                <p>Descubre lugares increíbles</p>
+            </div>
+        </div>
+
+        <!-- nav: etiqueta semántica para el menú de navegación principal -->
+        <nav>
+            <!-- ul: lista desordenada. Un menú es una lista de enlaces, por eso se usa ul > li > a.
+                 Las viñetas (los puntitos) se quitan después en el CSS -->
+            <ul>
+                <!-- a href="#inicio": ancla. El # significa "ve al elemento de esta página cuyo id sea inicio".
+                     Así el enlace no cambia de página, solo baja (o sube) hasta esa sección -->
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#destinos">Destinos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =============================================================
+         MAIN: contenido principal. Tiene tres partes:
+         1) presentación  2) galería de destinos  3) contacto
+         ============================================================= -->
+    <main>
+
+        <!-- ---------- 1) PRESENTACIÓN ----------
+             id="inicio": identificador único. Es el destino del enlace "Inicio" del menú (href="#inicio").
+             class="presentacion": nombre que usamos en el CSS para darle estilo -->
+        <div class="presentacion" id="inicio">
+
+            <!-- h2: encabezado de segundo nivel (subtítulo de sección) -->
+            <h2>Bienvenido a Explora el Mundo</h2>
+
+            <!-- div.contenido-presentacion: contenedor Grid con 2 columnas (texto | imagen)
+                 cuando hay espacio. En pantallas estrechas pasa a 1 columna (texto arriba, imagen abajo) -->
+            <div class="contenido-presentacion">
+                <p>
+                    Somos una agencia de viajes apasionada por descubrir el mundo contigo.
+                    Encuentra los mejores destinos, vive experiencias únicas y haz realidad tus sueños.
+                </p>
+                <img src="imagenes/presentacion_viajes.png" alt="Atardecer sobre un pueblo blanco junto al mar">
+            </div>
+        </div>
+
+        <!-- ---------- 2) GALERÍA DE DESTINOS ----------
+             id="destinos": destino del enlace "Destinos" del menú -->
+        <div class="seccion-destinos" id="destinos">
+
+            <h2>Nuestros Destinos</h2>
+
+            <!-- div.contenedor-tarjetas: contenedor Grid OBLIGATORIO. Coloca las 6 tarjetas en
+                 tantas columnas como quepan y las reorganiza solo al estrechar la ventana -->
+            <div class="contenedor-tarjetas">
+
+                <!-- div.tarjeta: cada destino es una tarjeta con 4 cosas:
+                     img (imagen), h3 (nombre), p.descripcion (descripción) y p.precio (precio).
+                     Todas las tarjetas tienen la misma estructura para que el CSS les dé el mismo aspecto -->
+
+                <!-- Tarjeta 1: París -->
+                <div class="tarjeta">
+                    <img src="imagenes/paris.png" alt="Torre Eiffel en París">
+                    <!-- h3: encabezado de tercer nivel, porque va "dentro" de la sección que tiene el h2 -->
+                    <h3>París</h3>
+                    <p class="descripcion">La ciudad del amor te espera.</p>
+                    <p class="precio">Desde 699 €</p>
+                </div>
+
+                <!-- Tarjeta 2: Roma -->
+                <div class="tarjeta">
+                    <img src="imagenes/roma.png" alt="Coliseo de Roma">
+                    <h3>Roma</h3>
+                    <p class="descripcion">Historia y arte en cada rincón.</p>
+                    <p class="precio">Desde 749 €</p>
+                </div>
+
+                <!-- Tarjeta 3: Caribe -->
+                <div class="tarjeta">
+                    <img src="imagenes/caribe.png" alt="Playa del Caribe con palmeras y agua turquesa">
+                    <h3>Caribe</h3>
+                    <p class="descripcion">Relájate en playas de ensueño.</p>
+                    <p class="precio">Desde 999 €</p>
+                </div>
+
+                <!-- Tarjeta 4: Nueva York -->
+                <div class="tarjeta">
+                    <img src="imagenes/nueva_york.png" alt="Estatua de la Libertad y rascacielos de Nueva York">
+                    <h3>Nueva York</h3>
+                    <p class="descripcion">Una ciudad que nunca duerme.</p>
+                    <p class="precio">Desde 799 €</p>
+                </div>
+
+                <!-- Tarjeta 5: Tokio -->
+                <div class="tarjeta">
+                    <img src="imagenes/tokio.png" alt="Monte Fuji visto desde Tokio">
+                    <h3>Tokio</h3>
+                    <p class="descripcion">Tradición y modernidad.</p>
+                    <p class="precio">Desde 1.099 €</p>
+                </div>
+
+                <!-- Tarjeta 6: Islandia -->
+                <div class="tarjeta">
+                    <img src="imagenes/islandia.png" alt="Aurora boreal sobre montañas nevadas en Islandia">
+                    <h3>Islandia</h3>
+                    <p class="descripcion">Naturaleza en estado puro.</p>
+                    <p class="precio">Desde 1.199 €</p>
+                </div>
+
+            </div> <!-- fin .contenedor-tarjetas -->
+        </div> <!-- fin .seccion-destinos -->
+
+        <!-- ---------- 3) CONTACTO ----------
+             id="contacto": destino del enlace "Contacto" del menú -->
+        <div class="contacto" id="contacto">
+            <h2>Contacto</h2>
+            <p>¿Tienes alguna pregunta? ¡Contáctanos!</p>
+            <p>
+                <!-- mailto: al hacer clic abre el programa de correo con esa dirección ya puesta -->
+                <a href="mailto:info@exploraelmundo.com">info@exploraelmundo.com</a>
+                <!-- span: etiqueta "neutra" en línea. Sirve para poder darle estilo (en este caso,
+                     separación) a un trozo de texto sin cambiar su significado -->
+                <span class="telefono">912 345 678</span>
+            </p>
+        </div>
+
+    </main>
+
+    <!-- =============================================================
+         FOOTER: pie de página. Gracias al grid del body siempre queda abajo
+         ============================================================= -->
+    <footer>
+        <!-- &copy; es la "entidad HTML" del símbolo ©. También se podría escribir © directamente
+             porque usamos UTF-8, pero así funciona en cualquier caso -->
+        <p>&copy; 2026 Explora el Mundo. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

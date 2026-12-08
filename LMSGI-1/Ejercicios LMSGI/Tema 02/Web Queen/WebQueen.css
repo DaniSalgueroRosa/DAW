@@ -1,0 +1,81 @@
+/* Resets */
+* {
+    box-sizing: border-box;     /* Asegura que el padding y los bordes no aumenten el ancho/alto total del elemento */
+}
+
+body {
+    margin: 0;                    /* Elimina el margen por defecto de todos los elementos */
+    min-height: 100vh;            /* Hace que el body mida como mínimo toda la altura visible del navegador. 100vh = 100% de la altura del viewport (la ventana visible del navegador)*/
+
+    /* En navegadores modernos puedes utilizar:
+    min-height: 100dvh;
+    dvh (dynamic viewport height) resuelve mejor algunos problemas de móviles, cuando el usuario hace scroll y los navegadores ocultan y muestran la barra del navegador. */
+
+    /* Layout: tipo Flex */
+    display: flex;                /* Utiliza Flexbox para alinear los elementos de la lista en una fila */
+    flex-direction: column;     /* Los elementos flexibles hijos (cabecera, navegación, principal, etc.) los alinea verticalmente */
+
+    font-family: 'Arial', sans-serif;   /* Define la fuente principal de la página */
+    background-color: #F0F0F0;          /* Aplica un color de fondo claro al cuerpo de la página */
+    color: #333;                        /* Define el color del texto principal en gris oscuro */
+}
+
+header {
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+
+    padding: 1rem;
+
+    h1 {
+        margin: 0;
+        text-align: center;
+    }
+}
+
+main {
+    background-color: #FFF;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+
+    margin: 0 auto;
+}
+
+table {
+    border-collapse: collapse;
+    /* margin-bottom: 20px; */
+
+    margin: 0 auto 20px;
+}
+
+table,
+th,
+td {
+    border: 1px solid #DDD;
+    padding: 10px;
+}
+
+th {
+    background-color: #2C3E50;
+    color: white;
+    text-align: center;
+}
+
+td {
+    /* padding: 10px; */
+    text-align: left;
+    white-space: nowrap;
+}
+
+.imagen-banda {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.imagen-banda img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+}

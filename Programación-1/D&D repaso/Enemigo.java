@@ -5,7 +5,7 @@ public class Enemigo{
     private int VidaMaxEnemigo;
     private int DanoBaseEnemigo;
     
-    boolean estaDerrotadoEnemigo = false;
+    public boolean estaDerrotadoEnemigo;
 
     public Enemigo(int DanoBaseEnemigo, String NombreEnemigo, int VidaActuaEnemigol, int VidaMaxEnemigo) {
         this.DanoBaseEnemigo = DanoBaseEnemigo;

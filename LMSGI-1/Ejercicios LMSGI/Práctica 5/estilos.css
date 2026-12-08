@@ -1,0 +1,321 @@
+/* =====================================================================
+   estilos.css · Práctica 05 · Explora el Mundo
+   ---------------------------------------------------------------------
+   Cómo leer este fichero:
+   - Cada bloque "selector { propiedad: valor; }" es una REGLA.
+   - El selector dice A QUÉ elementos se aplica:
+       body, header, nav...  -> etiqueta HTML
+       .tarjeta              -> elementos con class="tarjeta" (el punto = clase)
+       #inicio               -> elemento con id="inicio" (la almohadilla = id)
+       nav a                 -> los <a> que están DENTRO de un <nav>
+   - Los comentarios van entre barra-asterisco y asterisco-barra, como este.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   AJUSTES GENERALES
+   --------------------------------------------------------------------- */
+
+/* * = selector universal: se aplica a TODOS los elementos.
+   box-sizing: border-box hace que el padding y el borde se incluyan dentro
+   del ancho que pongas. Ejemplo: una tarjeta con max-width 300px medirá
+   300px como máximo contando su padding y su borde (si no, mediría más). */
+* {
+    box-sizing: border-box;
+}
+
+/* scroll-behavior: smooth: al pulsar un enlace del menú (las anclas #inicio,
+   #destinos, #contacto) la página se desliza suavemente en vez de saltar
+   de golpe. Es un extra, no lo pide la práctica. */
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ---------------------------------------------------------------------
+   CUERPO (body)
+   --------------------------------------------------------------------- */
+body {
+    /* Tipo de letra. Si el ordenador no tiene Arial, usa cualquier letra
+       sans-serif (sin "patitas"). */
+    font-family: Arial, sans-serif;
+
+    /* Color de fondo gris muy claro */
+    background-color: #F4F4F4;
+
+    /* Los navegadores ponen 8px de margen al body por defecto.
+       Lo quitamos para que la cabecera y el pie lleguen a los bordes. */
+    margin: 0;
+
+    /* display: grid convierte el body en una cuadrícula. Sus hijos directos
+       (header, main y footer) pasan a ser las "celdas" de esa cuadrícula. */
+    display: grid;
+
+    /* grid-template-rows define las FILAS de la cuadrícula:
+       - auto -> la 1ª fila (header) mide lo que ocupe su contenido
+       - 1fr  -> la 2ª fila (main) se queda con TODO el espacio que sobre
+       - auto -> la 3ª fila (footer) mide lo que ocupe su contenido
+       Esto es lo que hace que el pie quede siempre abajo y la cabecera arriba,
+       aunque haya poco contenido (es el requisito imprescindible del APTO). */
+    grid-template-rows: auto 1fr auto;
+
+    /* Altura mínima = 100% de la altura de la ventana (vh = viewport height).
+       Junto con el 1fr de arriba, consigue que el footer toque el borde inferior. */
+    min-height: 100vh;
+}
+
+
+/* ---------------------------------------------------------------------
+   CABECERA (header)
+   --------------------------------------------------------------------- */
+header {
+    background-color: #1565C0;   /* azul de la cabecera */
+    color: white;                /* texto blanco */
+    text-align: center;          /* texto centrado */
+
+    /* La cabecera también es un grid: sus dos hijos (.cabecera y nav) se
+       colocan uno debajo del otro, en dos filas. gap es la separación entre ellos. */
+    display: grid;
+    gap: 10px;
+
+    /* padding: espacio interior. 15px arriba y abajo, 20px izquierda y derecha. */
+    padding: 15px 20px;
+}
+
+/* Bloque con el logo y los textos */
+.cabecera {
+    display: grid;
+
+    /* Dos columnas: la 1ª para la imagen y la 2ª para el texto.
+       auto = cada columna mide lo que necesite su contenido.
+       Así la imagen queda A LA IZQUIERDA del nombre, uno al lado del otro. */
+    grid-template-columns: auto auto;
+
+    /* justify-content: center centra el conjunto (imagen + texto) en horizontal
+       dentro de la cabecera. */
+    justify-content: center;
+
+    /* align-items: center centra en vertical: el texto queda a media altura del logo. */
+    align-items: center;
+
+    /* Separación entre la imagen y el texto */
+    gap: 15px;
+}
+
+/* Logo: tamaño fijo de 100 x 100 píxeles (lo pide la práctica) */
+.cabecera img {
+    width: 100px;
+    height: 100px;
+}
+
+/* Título "Explora el Mundo" */
+.texto-cabecera h1 {
+    margin: 0;           /* quitamos el margen por defecto del h1 para que quede pegado al eslogan */
+    font-size: 2rem;     /* rem = relativo al tamaño de letra base (normalmente 16px) -> 2rem = 32px */
+}
+
+/* Eslogan "Descubre lugares increíbles" */
+.texto-cabecera p {
+    margin: 5px 0 0 0;   /* solo 5px de margen arriba (orden: arriba derecha abajo izquierda) */
+}
+
+
+/* ---------------------------------------------------------------------
+   MENÚ DE NAVEGACIÓN (nav)
+   --------------------------------------------------------------------- */
+nav ul {
+    list-style: none;    /* quita las viñetas (los puntos) de la lista */
+    margin: 0;           /* quita el margen por defecto de las listas */
+    padding: 0;          /* quita la sangría por defecto de las listas */
+
+    /* Usamos grid para poner los enlaces en horizontal:
+       grid-auto-flow: column hace que cada <li> nuevo se coloque en una
+       COLUMNA nueva (a la derecha), en vez de en una fila nueva (debajo). */
+    display: grid;
+    grid-auto-flow: column;
+
+    /* Centra el menú en horizontal */
+    justify-content: center;
+
+    /* 30px de separación entre enlaces (lo pide la práctica) */
+    gap: 30px;
+}
+
+/* Enlaces del menú */
+nav a {
+    color: white;            /* enlaces blancos (por defecto serían azules o morados) */
+    text-decoration: none;   /* sin subrayado */
+    font-weight: bold;       /* en negrita, como en la captura */
+}
+
+/* :hover = cuando el ratón pasa por encima. Cambiamos un poco el color
+   para que el usuario note que es un enlace (extra opcional). */
+nav a:hover {
+    color: #BBDEFB;
+}
+
+
+/* ---------------------------------------------------------------------
+   CONTENIDO PRINCIPAL (main)
+   --------------------------------------------------------------------- */
+main {
+    /* padding con 4 valores = arriba, derecha, abajo, izquierda.
+       0 arriba y 2rem en los otros tres lados (lo pide la práctica). */
+    padding: 0 2rem 2rem 2rem;
+}
+
+/* Todos los encabezados h2 del main (Bienvenido, Nuestros Destinos, Contacto) */
+main h2 {
+    text-align: center;   /* encabezados centrados (lo pide la práctica) */
+    color: #1F4E79;       /* azul oscuro, para que se parezca a la captura */
+    margin-top: 1.5rem;   /* aire por encima de cada sección */
+}
+
+
+/* ---------------------------------------------------------------------
+   PRESENTACIÓN
+   --------------------------------------------------------------------- */
+.contenido-presentacion {
+    display: grid;
+
+    /* repeat(auto-fit, minmax(250px, 1fr)) significa:
+       "crea tantas columnas como quepan, cada una de MÍNIMO 250px y, si sobra
+       espacio, que se repartan a partes iguales (1fr)".
+       - En pantalla grande caben 2 -> texto a la izquierda e imagen a la derecha.
+       - En el móvil no caben 2 de 250px -> 1 columna: texto arriba, imagen abajo.
+       Así se cumple "dos columnas cuando haya espacio suficiente" sin media queries. */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    /* Separación de 25px entre el texto y la imagen (lo pide la práctica) */
+    gap: 25px;
+
+    /* Centra en vertical el texto respecto a la imagen */
+    align-items: center;
+}
+
+/* Imagen de la presentación */
+.contenido-presentacion img {
+    width: 100%;           /* ocupa el 100% del ancho de su columna */
+    border-radius: 10px;   /* esquinas redondeadas de 10px */
+}
+
+/* Texto de la presentación: un poco más de interlineado para que se lea mejor */
+.contenido-presentacion p {
+    line-height: 1.6;
+}
+
+
+/* ---------------------------------------------------------------------
+   GALERÍA: CONTENEDOR DE TARJETAS
+   --------------------------------------------------------------------- */
+.contenedor-tarjetas {
+    display: grid;   /* obligatorio usar CSS Grid aquí */
+
+    /* Igual que en la presentación: crea tantas columnas como quepan, de
+       mínimo 220px cada una. Si la ventana se estrecha y ya no caben, las
+       tarjetas bajan solas a la fila siguiente. Por eso la galería se
+       reorganiza automáticamente sin escribir media queries.
+       - auto-fit: ajusta el número de columnas al espacio disponible
+       - minmax(220px, 1fr): cada columna mide entre 220px y una fracción igual del espacio */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 20px;              /* 20px de separación entre tarjetas */
+    justify-items: center;  /* cada tarjeta se centra en horizontal dentro de su columna */
+    padding: 10px;          /* espacio interior del contenedor */
+}
+
+
+/* ---------------------------------------------------------------------
+   TARJETA DE CADA DESTINO
+   --------------------------------------------------------------------- */
+.tarjeta {
+    border: 2px solid #CCC;     /* borde: grosor, tipo (sólido) y color gris */
+    border-radius: 10px;        /* esquinas redondeadas */
+    padding: 20px;              /* espacio entre el borde y el contenido */
+    max-width: 300px;           /* nunca será más ancha de 300px */
+
+    /* width: 100% -> la tarjeta intenta ocupar todo el ancho de su columna
+       (pero sin pasar de los 300px de max-width). Hace falta porque con
+       justify-items: center la tarjeta, si no, encogería al ancho de su texto
+       y cada una tendría un tamaño distinto. */
+    width: 100%;
+
+    background-color: #FFF;     /* fondo blanco */
+    text-align: center;         /* texto centrado */
+
+    /* Sombra: desplazamiento horizontal 2px, vertical 2px, difuminado 5px
+       y color negro con 10% de opacidad (rgba = rojo, verde, azul, transparencia) */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Imagen de cada tarjeta */
+.tarjeta img {
+    width: 100%;         /* ocupa todo el ancho de la tarjeta */
+    height: 150px;       /* todas las imágenes miden lo mismo de alto */
+
+    /* object-fit: cover -> la imagen rellena los 150px de alto SIN deformarse;
+       si sobra imagen por algún lado, se recorta. Sin esto, las fotos con
+       otra proporción saldrían estiradas o aplastadas. */
+    object-fit: cover;
+
+    border-radius: 10px; /* esquinas redondeadas */
+}
+
+/* Nombre del destino (h3 dentro de la tarjeta) */
+.tarjeta h3 {
+    color: #333;   /* gris muy oscuro */
+}
+
+/* Descripción breve */
+.descripcion {
+    color: #777;   /* gris medio, para que destaque menos que el nombre */
+}
+
+/* Precio */
+.precio {
+    font-size: 1.25rem;   /* 1.25 veces el tamaño base -> 20px */
+    color: #E74C3C;       /* rojo */
+    font-weight: bold;    /* negrita, como en la captura */
+}
+
+
+/* ---------------------------------------------------------------------
+   CONTACTO
+   --------------------------------------------------------------------- */
+.contacto {
+    text-align: center;
+}
+
+/* Enlace del correo */
+.contacto a {
+    color: #1F4E79;
+    text-decoration: none;
+}
+
+.contacto a:hover {
+    text-decoration: underline;
+}
+
+/* Teléfono: separado del correo por la izquierda */
+.telefono {
+    margin-left: 20px;
+}
+
+
+/* ---------------------------------------------------------------------
+   PIE DE PÁGINA (footer)
+   --------------------------------------------------------------------- */
+footer {
+    display: grid;               /* colocar los elementos con grid (lo pide la práctica) */
+    align-items: center;         /* centra en vertical el contenido */
+    background-color: #1565C0;   /* mismo azul que la cabecera */
+    color: white;                /* texto blanco */
+    text-align: center;          /* texto centrado */
+    font-size: 0.9rem;           /* letra algo más pequeña (0.9 x 16px = 14.4px) */
+    padding: 12px;               /* espacio interior */
+}
+
+/* Quitamos el margen por defecto del párrafo para que el pie no quede muy alto */
+footer p {
+    margin: 0;
+}
